@@ -1,0 +1,116 @@
+#root {
+    width: 100%;
+    height: 100%;
+}
+
+.heading-year {
+    width: 100%;
+    height: auto;
+    background: linear-gradient(45deg, transparent 0%, transparent 57%, #423246 100%),
+        linear-gradient(-45deg, #8f5046 0%, #A14436 0.3%, #4C2556 112%, transparent 11%),
+        linear-gradient(-90deg, #A14436 100%, #A14436 65%, transparent 20%);
+    color: white;
+    display: flex;
+    padding: 0;
+    align-items: center;
+    margin-top: 10px;
+    justify-content: center;
+    box-sizing: border-box;
+
+}
+
+.heading-year h1 {
+    font-size: 20px;
+    margin: 0;
+    padding: 10px;
+    font-weight: 0;
+}
+
+.year-sem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    padding-top: 20px;
+    width: 100%;
+    margin-bottom: 25px;
+    margin-top: 15px;
+}
+
+.acad-year,
+.sem-choice {
+    display: flex;
+    align-items: start;
+    gap: 2px;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+.acad-year label,
+.sem-choice label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.acad-year select,
+.sem-choice select {
+    width: 250px;
+    height: 30px;
+    border-radius: 5px;
+    border-color: #ccc;
+    padding-left: 10px;
+    margin-top: 4px;
+    color: #000;
+}
+
+.acad-year select:disabled,
+.sem-choice select:disabled {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 2px solid #d0d0d0;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.submit-btn {
+    all: unset;
+    border-radius: 5px;
+    background-color: #337AB7;
+    padding: 10px 15px;
+    color: #fff;
+    font-size: 14px;
+    margin-right: 10px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+}
+
+.submit-btn:hover {
+    background-color: #286090;
+    transform: scale(1.05);
+    text-decoration: none;
+}
+
+.Reset-btn {
+    all: unset;
+    border-radius: 5px;
+    background-color: #ccc;
+    padding: 10px 15px;
+    color: #000;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+}
+
+.Reset-btn:hover {
+    background-color: #b3b3b3;
+    transform: scale(1.05);
+    text-decoration: none;
+}
+
+.register {
+    width: 100%;
+}

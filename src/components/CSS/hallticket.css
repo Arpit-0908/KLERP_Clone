@@ -1,0 +1,27 @@
+.error-message {
+    color: #ff0000;
+    font-size: 13px;
+    margin: 0;
+    margin-left: 5px;
+    padding: 0;
+}
+
+.content {
+    position: relative;
+}
+
+.message {
+    padding: 2px;
+    color: red;
+    position: absolute;
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    top: 10px;
+    left: 10px;
+
+}
+
+.message p {
+    font-size: 25px;
+}

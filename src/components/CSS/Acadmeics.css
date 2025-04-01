@@ -1,0 +1,61 @@
+.acadcontainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    box-shadow: 0px 5px 15px rgb(0, 0, 0);
+    padding: 15px;
+    width: 50%;
+    position: absolute;
+}
+
+.acadhead {
+    width: 100%;
+    height: auto;
+    background: linear-gradient(45deg, transparent 0%, transparent 57%, #423246 100%),
+        linear-gradient(-45deg, #8f5046 0%, #A14436 0.3%, #4C2556 112%, transparent 11%),
+        linear-gradient(-90deg, #A14436 100%, #A14436 65%, transparent 20%);
+    color: white;
+    display: flex;
+    padding: 0;
+    align-items: center;
+    margin-top: 10px;
+    justify-content: center;
+    border-radius: 5px;
+    box-sizing: border-box;
+
+}
+
+.acadhead h4 {
+    font-size: 18px;
+    margin: 0;
+    padding: 10px;
+    font-weight: 200;
+
+}
+
+.acadcontent {
+    background-color: #F2dede;
+    width: 100%;
+    display: flex;
+    padding: 10px;
+    margin: 0;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+
+
+    justify-content: center;
+    box-sizing: border-box;
+
+}
+
+.acadcontent p {
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+    line-height: 1.5;
+    color: #A94442;
+}

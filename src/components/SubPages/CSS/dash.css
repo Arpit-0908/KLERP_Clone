@@ -1,0 +1,86 @@
+.dash {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 80vh; /* Ensure the container takes full height */
+}
+
+p {
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    margin-top: 20px;
+}
+p .id{
+font-weight: 600;
+}
+
+.area {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+.c1,
+.c2,
+.c3,
+.c4 {
+    display: flex;
+    height: 200px;
+    width: 175px;
+    margin-right: 80px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.logo {
+    all: unset;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90px;
+    width: 90px;
+    border-radius: 50%;
+    background-color: rgba(0, 187, 255, 0.6);
+    text-align: center;
+    font-size: 35px;
+    font-weight: 100;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.logo:hover {
+    background-color: rgba(0, 187, 255, 1); 
+    transform: scale(1.1); 
+    font-size: 40px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.c1 p,
+.c2 p,
+.c3 p,
+.c4 p {
+    margin-top: 30px;
+    font-size: 15px;
+    color: rgb(26, 101, 240);
+    transition: color 0.3s ease-in-out;
+    text-align: center;
+}
+
+.c3 .logo {
+margin-top: 20px;
+}
+
+.c1 p:hover,
+.c2 p:hover,
+.c3 p:hover,
+.c4 p:hover {
+    text-decoration: underline;
+    color: rgb(10, 40, 120);
+}

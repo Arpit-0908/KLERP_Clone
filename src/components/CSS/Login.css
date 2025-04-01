@@ -1,0 +1,174 @@
+.page {
+    display: grid;
+    grid-template-areas:
+        "header1"
+        "main"
+        "footer";
+    grid-template-rows: 7% auto 6%;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+.header1 {
+    grid-area: header1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: maroon;
+}
+
+.header1 button {
+    all: unset;
+}
+
+.header1 .login-button {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    margin-right: 50px;
+    cursor: pointer;
+}
+
+button:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.header1 .login-button i {
+    margin-right: 10px;
+}
+
+.header1 .more-info {
+    position: absolute;
+    right: 10%;
+}
+
+.header1 .more-info button {
+    margin-right: 40px;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 24% auto 24%;
+    position: relative;
+    grid-area: main;
+    background-color: black;
+    background-image: url("../../assets/backimage.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100%;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Left, Center, and Right Columns */
+.left-column,
+.center-column,
+.right-column {
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Left & Right Column Styling */
+.left-column,
+.right-column {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    width: 100%;
+}
+
+/* Column Icons */
+.left-column i,
+.right-column i {
+    font-size: 20px;
+    color: rgb(212, 32, 32);
+    margin-top: 30px;
+}
+
+/* Column Text */
+.left-column p,
+.right-column p {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 10px 0;
+    color: rgb(0, 0, 0);
+    letter-spacing: 1px;
+    word-wrap: break-word;
+}
+
+/* Highlighted Count Text */
+.left-column p .count,
+.right-column p .count {
+    color: rgb(0, 115, 255);
+    font-weight: 500;
+    font-size: 12px;
+}
+
+/* Center Column Styling */
+.center-column {
+    background-image: url("../../assets/center-back.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.center-column .login-btn {
+    background-color: #4CAF50;
+    opacity: 0;    cursor: pointer;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-top: 10px;
+    margin-right: 30px;
+}
+
+/* Footer */
+.footer {
+    grid-area: footer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: maroon;
+    color: white;
+    width: 100vw;
+
+}
+
+.footer p {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.footer i {
+    color: green;
+    margin-left: 15px;
+    margin-right: 5px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .popup {
+        width: 80%;
+    }
+}
