@@ -57,6 +57,7 @@ const Loginpage = ({ onClose }) => {
       );
 
       if (userExists) {
+        localStorage.setItem("Username", username);
         navigate("/Main");
       } else {
         errormessage();
@@ -192,7 +193,8 @@ const Loginpage = ({ onClose }) => {
                   Parent Registration?
                 </button>
                 <p className="reg-link">
-                  || Don't have Account - <a href="/register">Register Here</a> ||
+                  || Don't have Account - <a href="/register">Register Here</a>{" "}
+                  ||
                 </p>
               </div>
               <div className="log-but" style={{ cursor: "pointer" }}>

@@ -1,11 +1,12 @@
 import React from "react";
 import "./CSS/dash.css";
 const Dashboard = () => {
+  const user = localStorage.getItem("Username");
   return (
     <div>
       <div className="dash">
         <p>
-          Welcome <span className="id">2300033545</span>
+          Welcome <span className="id">{user}</span>
         </p>
         <section className="area">
           <div className="c1">

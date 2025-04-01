@@ -44,6 +44,7 @@ const Main = () => {
     setActiveSublist((prev) => (prev === sublistName ? null : sublistName));
     setSublist(sublistName);
   };
+  const user = localStorage.getItem("Username");
 
   return (
     <div className="main-page-area">
@@ -64,7 +65,7 @@ const Main = () => {
             </div>
             <div className="rollno">
               <img src={profile}></img>
-              <p>2300033545</p>
+              <p>{user}</p>
             </div>
           </div>
           <div className="logout">
