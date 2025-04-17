@@ -26,18 +26,16 @@ const Register = () => {
     setMessage("");
     let newError = {};
 
-    // **Validation**
+    // Validation
     for (let key in formData) {
       if (!formData[key].trim()) newError[key] = "This field is required!";
     }
 
-    // **Email Regex Validation**
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       newError.email = "Invalid email format!";
     }
 
-    // **Password Strength Check**
     if (formData.password.length < 6) {
       newError.password = "Password must be at least 6 characters!";
     }
@@ -52,12 +50,31 @@ const Register = () => {
     }
 
     try {
-      const response = await axios.post(`${apiUrl}/register`, {
+      // Check for duplicates in mock DB
+      const existingUsers = await axios.get(`${apiUrl}/users`);
+      const alreadyExists = existingUsers.data.find(
+        (user) =>
+          user.username === formData.username.trim().toLowerCase() ||
+          user.email === formData.email.trim().toLowerCase()
+      );
+
+      if (alreadyExists) {
+        if (alreadyExists.username === formData.username.trim().toLowerCase()) {
+          newError.username = "Username already exists!";
+        }
+        if (alreadyExists.email === formData.email.trim().toLowerCase()) {
+          newError.email = "Email already registered!";
+        }
+        setError(newError);
+        return;
+      }
+
+      // Save new user to json-server
+      const response = await axios.post(`${apiUrl}/users`, {
         username: formData.username.trim().toLowerCase(),
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
         name: formData.name.trim(),
-        confirmPassword: formData.confirmPassword,
       });
 
       setMessage(`🎉 Registration Successful! Your ID is ${response.data.id}`);
@@ -70,14 +87,8 @@ const Register = () => {
       });
       setError({});
     } catch (error) {
-      if (error.response) {
-        const errMsg = error.response.data.error || "";
-        if (errMsg.includes("Username"))
-          newError.username = "Username already exists!";
-        if (errMsg.includes("Email"))
-          newError.email = "Email already registered!";
-        setError(newError);
-      }
+      setMessage("Something went wrong. Please try again.");
+      console.error(error);
     }
   };
 
@@ -106,7 +117,7 @@ const Register = () => {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            className="input-field"
+            className={`input-field ${error.name ? "error-input" : ""}`}
             required
           />
           {error.name && <p className="error-text">{error.name}</p>}
@@ -159,7 +170,9 @@ const Register = () => {
           Register
         </button>
       </form>
-      <p className="login-link">Have Account - <a href="/">Login</a></p>
+      <p className="login-link">
+        Have Account - <a href="/">Login</a>
+      </p>
     </div>
   );
 };

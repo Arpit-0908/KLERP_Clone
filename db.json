@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "34e3",
+      "username": "2300033545",
+      "email": "arpit05082005@gmail.com",
+      "password": "123456789",
+      "name": "Arpit Gupta",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr3qBVX4XIA8zq3LpBn64zAuOt9_IZ7_H5uA&s "
+    },
+    {
+      "id": "1",
+      "username": "admin",
+      "email": "admin@gmail.com",
+      "password": "123456",
+      "name": "admin",
+      "image": "https://img.freepik.com/free-vector/business-user-shield_78370-7029.jpg?semt=ais_hybrid&w=740"
+    },
+    {
+      "id": "62df",
+      "username": "2300033546",
+      "email": "2300033546@kluniversity.in",
+      "password": "3654789",
+      "name": "Ayush Kumar",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZA0ruuKqziVpjqiGJpfSPapMzD7vjGTGTpw&s"
+    },
+    {
+      "id": "48ac",
+      "username": "NewSuer1",
+      "email": "arpit@gmail.com",
+      "password": "789456123",
+      "name": "Shri",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmhtIDaMD4yH_crArBVbJ0hR8jqK8z8eizIw&s"
+    }
+  ]
+}

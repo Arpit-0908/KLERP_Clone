@@ -17,7 +17,7 @@ function App() {
         <Route path="/" element={<LoginSection />} />
         <Route path="/login" element={<Loginpage />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/adminpage" element={<AdminDashboard />} />
         <Route path="/main/*" element={<Main />}>
           <Route path="dashboard" element={<Dashboard />} />
         </Route>

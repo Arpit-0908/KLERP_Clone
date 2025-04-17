@@ -45,6 +45,18 @@ const Main = () => {
     setSublist(sublistName);
   };
   const user = localStorage.getItem("Username");
+  const [profile, setProfile] = useState('');
+
+  useEffect(() => {
+    fetch(`http://localhost:3000/users?username=${user}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.length > 0) {
+          setProfile(data[0].image);
+        }
+      })
+      .catch(err => console.error(err));
+  }, [user]);
 
   return (
     <div className="main-page-area">
@@ -64,7 +76,7 @@ const Main = () => {
               </p>
             </div>
             <div className="rollno">
-              <img src={profile}></img>
+            <img src={profile} alt="User Profile" />
               <p>{user}</p>
             </div>
           </div>

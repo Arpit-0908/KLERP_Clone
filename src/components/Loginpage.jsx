@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "./CSS/Login-content.css";
 import logo from "../assets/logo-image.jpeg";
 import * as XLSX from "xlsx";
+import axios from "axios";
 
 const Loginpage = ({ onClose }) => {
   const [activeTab, setActiveTab] = useState("default");
@@ -35,37 +36,34 @@ const Loginpage = ({ onClose }) => {
       userLabel.style.color = "rgb(52, 112, 37)";
     }
   };
-
   const handleLogin = async () => {
-    const username = ref1.current.value.trim();
+    const username = ref1.current.value.trim().toLowerCase();
     const password = ref2.current.value.trim();
 
     try {
-      const response = await fetch("/LoginDetails.xlsx");
-      const arrayBuffer = await response.arrayBuffer();
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/users`);
+      const users = response.data;
 
-      const workbook = XLSX.read(arrayBuffer, { type: "array" });
-      const sheetName = workbook.SheetNames[0];
-      const sheet = workbook.Sheets[sheetName];
-
-      const users = XLSX.utils.sheet_to_json(sheet);
-
-      const userExists = users.some(
-        (user) =>
-          user.username?.toString() === username &&
-          user.password?.toString() === password
+      const user = users.find(
+        (u) => u.username.toLowerCase() === username && u.password === password
       );
 
-      if (userExists) {
+      if (user) {
         localStorage.setItem("Username", username);
-        navigate("/Main");
+
+        if (username === "admin") {
+          navigate("/adminpage");
+        } else {
+          navigate("/Main");
+        }
       } else {
         errormessage();
       }
     } catch (error) {
-      console.error("Error reading Excel file:", error);
+      console.error("Error fetching users from db.json:", error);
     }
   };
+
   useEffect(() => {
     const handlepress = (event) => {
       if (event.key === "Enter") {
