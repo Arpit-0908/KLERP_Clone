@@ -1,8 +1,16 @@
-# React + Vite
+🚀 Quick Start
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1. Copy Files
+Clone repo:
+    git clone https://github.com/your-username/your-repo.git
+    cd your-repo
+Or manually download and open in terminal.
 
-Currently, two official plugins are available:
+2. Install JSON Server
+npm install -g json-server
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+3. Run the Server
+json-server --watch db.json --port 3000
+
+4. Run the React App
+npm run dev
